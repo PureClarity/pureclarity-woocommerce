@@ -209,7 +209,8 @@
 		$.get(
 			ajaxurl,
 			{
-				action: 'pureclarity_signup_progress'
+				action: 'pureclarity_signup_progress',
+				security: $('#pureclarity-signup-progress-nonce').val()
 			},
 			function(data) {
 				if (data.success) {

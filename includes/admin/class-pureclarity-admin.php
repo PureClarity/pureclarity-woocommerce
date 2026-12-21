@@ -273,6 +273,10 @@ class PureClarity_Admin {
 
 		check_admin_referer( 'pureclarity_switch_mode', 'security' );
 
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( -1, 403 );
+		}
+
 		$mode = isset( $_POST['mode'] ) ? sanitize_text_field( wp_unslash( $_POST['mode'] ) ) : '';
 
 		if ( 'live' === $mode ) {
@@ -290,6 +294,10 @@ class PureClarity_Admin {
 	public function complete_next_step_action() {
 
 		check_admin_referer( 'pureclarity_complete_next_step', 'security' );
+
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( -1, 403 );
+		}
 
 		$action_id = isset( $_POST['action_id'] ) ? sanitize_text_field( wp_unslash( $_POST['action_id'] ) ) : '';
 

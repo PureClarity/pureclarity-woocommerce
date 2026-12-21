@@ -39,6 +39,10 @@ class PureClarity_Signup {
 
 		check_admin_referer( 'pureclarity_signup_submit' );
 
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( -1, 403 );
+		}
+
 		$params = array(
 			'firstname'  => isset( $_POST['first_name'] ) ? sanitize_text_field( wp_unslash( $_POST['first_name'] ) ) : '',
 			'lastname'   => isset( $_POST['last_name'] ) ? sanitize_text_field( wp_unslash( $_POST['last_name'] ) ) : '',
@@ -106,6 +110,12 @@ class PureClarity_Signup {
 	 */
 	public function signup_progress_action() {
 
+		check_ajax_referer( 'pureclarity_signup_progress', 'security' );
+
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( -1, 403 );
+		}
+
 		$response = $this->check_signup_status();
 
 		$result = array(
@@ -153,6 +163,10 @@ class PureClarity_Signup {
 	public function link_account_action() {
 
 		check_admin_referer( 'pureclarity_link_account' );
+
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( -1, 403 );
+		}
 
 		$params = array(
 			'access_key' => isset( $_POST['access_key'] ) ? sanitize_text_field( wp_unslash( $_POST['access_key'] ) ) : '',

@@ -50,6 +50,10 @@ class PureClarity_Feeds {
 
 		check_ajax_referer( 'pureclarity_feed_progress', 'security' );
 
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( -1, 403 );
+		}
+
 		$status = array(
 			Feed::FEED_TYPE_PRODUCT  => $this->feed_status->get_feed_status( Feed::FEED_TYPE_PRODUCT ),
 			Feed::FEED_TYPE_CATEGORY => $this->feed_status->get_feed_status( Feed::FEED_TYPE_CATEGORY ),
@@ -74,6 +78,10 @@ class PureClarity_Feeds {
 	 * @throws RuntimeException When an error occurs.
 	 */
 	public function request_feeds_action() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( -1, 403 );
+		}
+
 		$error = false;
 		try {
 			check_ajax_referer( 'pureclarity_request_feeds', 'security' );
