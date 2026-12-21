@@ -77,10 +77,14 @@ class Client
     }
 
     /**
-     *  Closes the CURL request using curl_close
+     *  Closes the CURL request using curl_close on PHP 7 and earlier.
+     *  From PHP 8.0 the handle is freed automatically and curl_close does nothing,
+     *  and from PHP 8.5 calling it logs a deprecation notice.
      */
     public function close()
     {
-        curl_close($this->request);
+        if (PHP_VERSION_ID < 80000) {
+            curl_close($this->request);
+        }
     }
 }
