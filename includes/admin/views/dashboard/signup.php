@@ -14,6 +14,7 @@
 	<div id="pc-waiting" <?php if ( self::STATE_WAITING !== $this->get_state_name() ) : ?>
 		style="display:none"
 	<?php endif; ?>>
+		<?php wp_nonce_field( 'pureclarity_signup_progress', 'pureclarity-signup-progress-nonce' ); ?>
 		<div id="pc-sign-up-waiting" class="pc-box">
 			<div class="pc-box-title-bar"><h3><?php esc_html_e( 'Setting up your PureClarity account', 'pureclarity' ); ?></h3></div>
 			<div class="pc-box-content">

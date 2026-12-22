@@ -40,6 +40,10 @@ class PureClarity_Signup {
 
 		check_admin_referer( 'pureclarity_signup_submit' );
 
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( -1, 403 );
+		}
+
 		$params = array(
 			'firstname'  => isset( $_POST['first_name'] ) ? sanitize_text_field( wp_unslash( $_POST['first_name'] ) ) : '',
 			'lastname'   => isset( $_POST['last_name'] ) ? sanitize_text_field( wp_unslash( $_POST['last_name'] ) ) : '',
@@ -57,6 +61,14 @@ class PureClarity_Signup {
 
 		if ( '1' !== $this->get_pureclarity_state( 'signup_started' ) ) {
 			$this->update_pureclarity_state( 'signup_started', '1' );
+
+			// The signup request can wait 30 seconds for PureClarity. On Windows that wait counts towards
+			// max_execution_time, so give it time to finish: otherwise PHP stops it with signup_started still set.
+			$time_limit = (int) ini_get( 'max_execution_time' );
+			if ( $time_limit > 0 && $time_limit < 60 && function_exists( 'set_time_limit' ) ) {
+				@set_time_limit( 60 ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- hosts can forbid it.
+			}
+
 			$result = $this->submit_signup( $params );
 			$response = array(
 				'error'   => $result['errors'],
@@ -98,6 +110,12 @@ class PureClarity_Signup {
 	 * Checks the signup progress and processes if complete.
 	 */
 	public function signup_progress_action() {
+
+		check_ajax_referer( 'pureclarity_signup_progress', 'security' );
+
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( -1, 403 );
+		}
 
 		$response = $this->check_signup_status();
 
@@ -146,6 +164,10 @@ class PureClarity_Signup {
 	public function link_account_action() {
 
 		check_admin_referer( 'pureclarity_link_account' );
+
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( -1, 403 );
+		}
 
 		$params = array(
 			'access_key' => isset( $_POST['access_key'] ) ? sanitize_text_field( wp_unslash( $_POST['access_key'] ) ) : '',

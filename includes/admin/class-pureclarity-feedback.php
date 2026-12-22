@@ -36,6 +36,10 @@ class PureClarity_Feedback {
 
 		check_admin_referer( 'pureclarity_deactivate_feedback', 'security' );
 
+		if ( ! current_user_can( 'activate_plugins' ) ) {
+			wp_die( -1, 403 );
+		}
+
 		$reason = isset( $_POST['reason'] ) ? sanitize_text_field( wp_unslash( $_POST['reason'] ) ) : '';
 		$notes  = isset( $_POST['notes'] ) ? sanitize_text_field( wp_unslash( $_POST['notes'] ) ) : '';
 
